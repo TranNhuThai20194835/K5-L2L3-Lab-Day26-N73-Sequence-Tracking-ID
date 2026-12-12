@@ -4,7 +4,7 @@
 
 - Tên nhóm: Nhóm 73
 - Lớp / Level: L23
-- Repo nhóm: https://github.com/TranNhuThai20194835 K5-L2L3-Lab-Day26-N73-Sequence-Tracking-ID.git
+- Repo nhóm: https://github.com/TranNhuThai20194835/K5-L2L3-Lab-Day26-N73-Sequence-Tracking-ID
 
 ## Thành viên
 
@@ -14,17 +14,11 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 | --: | ------ | ---- | ----- | ------------ | ------- |
 |   1 | Thái   | 2A202603184 | sonhuongthai@gmail.com | 0–6          | Trưởng nhóm (kiêm giữ sổ ID) |
 |   2 | Tùng   | 2A202603080  | nguyenquangtung753@gmail.com   | 6–12         | Giữ guideline |
-|   3 | Học    | 2A202603175  | ...   | 12–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước) |
+|   3 | Học    | 2A202603175  | hocdo2003@gmail.com | 12–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước) |
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/<MSSV>_<HoTen>.md
-```
-
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
+Báo cáo cá nhân của [Thái](report/team/2A202603184_Thai.md), [Tùng](report/team/2A202603080_Tung.md) và [Học](report/team/2A202603175_Hoc.md) nằm trong thư mục `report/team/`.
 
 ### Thái-2A202603184
 
