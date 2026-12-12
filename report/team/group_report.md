@@ -8,7 +8,9 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Nhóm dùng OpenPCDet SECOND pretrained KITTI để tạo prelabel 3D trực tiếp trên 25 PCD. Các dự đoán được lọc theo confidence >= 0.3, khoảng cách <=40 m, có ít nhất 10 điểm LiDAR trong box và nằm trong vùng ảnh camera, rồi mở task `d26v2-nhom-25` trên CVAT local để kiểm từng frame 0-24. Quy ước lớp và thuộc tính được lấy từ [GUIDELINE.md](../../GUIDELINE.md), các quyết định nhóm ghi trong [QUYET_DINH.md](../../QUYET_DINH.md).
+Nhóm lọc các khối 3D do mô hình đề xuất trên 25 đám mây điểm theo bốn tiêu chí. Mỗi khối phải có độ tin cậy từ 0,3, cách xe ghi hình tối đa 40 m, chứa ít nhất 10 điểm LiDAR và nằm trong vùng ảnh camera.
+
+Nhóm mở task `d26v2-nhom-25` trên CVAT để kiểm tra từng frame từ 0 đến 24 theo [hướng dẫn gán nhãn](../../GUIDELINE.md). [Sổ quyết định](../../QUYET_DINH.md) ghi lại nguồn nhãn ban đầu và cách nhóm thống nhất phân loại xe buýt.
 
 ## 3. Số liệu bất đồng trước và sau xử lý
 
@@ -17,17 +19,26 @@ Nhóm dùng OpenPCDet SECOND pretrained KITTI để tạo prelabel 3D trực ti�
 | Phase 1 (`khac_biet_p1.csv`) | 0 | 0 | Không phát sinh |
 | Phase 2 (`khac_biet_p2.csv`) | 0 | 0 | Không phát sinh |
 
-Kết quả tạo: 113 cuboid Phase 1, 25 Track Phase 2, 25 frame 0-24. Số cuboid theo khúc: 40 (frame 0-6), 44 (frame 6-12), 42 (frame 12-24). Số Track theo khúc: 9, 12, 19.
+| Phạm vi | Frame | Cuboid (Phase 1) | Track (Phase 2) |
+|---|---|---:|---:|
+| Thái | 0–6 | 40 | 9 |
+| Tùng | 6–12 | 44 | 12 |
+| Học | 12–24 | 42 | 19 |
+| **Bản ghép nhóm** | **0–24** | **113** | **25** |
+
+Hai thành viên liền kề cùng gán 5 khối tại frame 6 và 8 khối tại frame 12. Bản ghép chỉ tính mỗi khối một lần. Các Track qua chỗ nối dùng chung `gid` theo [sổ ID](../../SO_ID.csv).
+
+Khi xuất dữ liệu Phase 2, bản ghép dùng `frame_cuoi` trong sổ ID làm frame cuối cùng của từng Track. Với 24 Track kết thúc trước frame 24, mốc `Outside` nằm ngay sau frame cuối đã ghi.
 
 ## 4. Ba ca khó nhất
 
-1. Frame 0: SECOND tạo nhiều dự đoán Pedestrian sát nhau; nhóm giữ các box có >=10 điểm và khớp vùng camera.
-2. Frame 12: nhiều người đi bộ sát nhau; chỉ giữ cuboid có đủ điểm PCD và khớp ảnh camera.
-3. Frame 24: vật ở mép ảnh; giữ cuboid theo kích thước model và kiểm lại trên cả 3 hình chiếu CVAT.
+1. **Frame 0.** Mô hình đề xuất nhiều khối `Pedestrian` sát nhau. Nhóm giữ các khối có ít nhất 10 điểm LiDAR và khớp vùng ảnh camera.
+2. **Frame 12.** Nhiều người đi bộ ở sát nhau. Nhóm chỉ giữ các khối có đủ điểm LiDAR và khớp ảnh camera.
+3. **Frame 24.** Với vật thể ở mép ảnh, nhóm giữ kích thước do mô hình đề xuất và kiểm tra lại trên cả ba hình chiếu của CVAT.
 
 ## 5. Tổng hợp đóng góp
 
-Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEAM.md) và các tệp `report/team/<MSSV>_<HoTen>.md`.
+Xem [bảng phân công](../../TEAM.md) và báo cáo cá nhân của [Thái](2A202603184_Thai.md), [Tùng](2A202603080_Tung.md) và [Học](2A202603175_Hoc.md).
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 

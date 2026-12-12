@@ -7,6 +7,9 @@ Windows:
 macOS / Linux:
     python3 tools/kiem_tra.py --phase 1 --so-nguoi 4
     python3 tools/kiem_tra.py --phase 2 --so-nguoi 4
+
+Rà tệp nội bộ cho ba thành viên nhóm 73:
+    python tools/kiem_tra.py --phase 2 --nhom-73
 """
 import argparse
 import csv
@@ -55,6 +58,14 @@ def con_placeholder_md(txt: str) -> bool:
 
 
 def kiem_tra(phase: int, so_nguoi: int):
+    # Giữ nguyên điều kiện về số thành viên của đề bài.
+    if so_nguoi not in (4, 5, 6):
+        return [f"--so-nguoi phải là 4, 5 hoặc 6 (đang nhận {so_nguoi})"], []
+    return _kiem_tra_tep(phase, so_nguoi)
+
+
+def _kiem_tra_tep(phase: int, so_nguoi: int):
+    """Dùng chung các bước rà tệp cho chế độ chuẩn và chế độ nội bộ."""
     fails = []
     warns = []
 
@@ -63,10 +74,6 @@ def kiem_tra(phase: int, so_nguoi: int):
 
     def warn(msg):
         warns.append(msg)
-
-    if so_nguoi not in (4, 5, 6):
-        fail(f"--so-nguoi phải là 4, 5 hoặc 6 (đang nhận {so_nguoi})")
-        return fails, warns
 
     # 0. Giữ nguyên tệp đề gốc bắt buộc
     for req_file in ("cvat/d26_nhom_backup.zip", "data/NOTICE.md"):
@@ -216,13 +223,22 @@ def kiem_tra(phase: int, so_nguoi: int):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phase", type=int, choices=(1, 2), required=True, help="1: trước push Phase 1; 2: trước nộp cuối")
-    ap.add_argument("--so-nguoi", type=int, choices=(4, 5, 6), required=True, help="số thành viên trong nhóm (4, 5 hoặc 6)")
+    nhom = ap.add_mutually_exclusive_group(required=True)
+    nhom.add_argument("--so-nguoi", type=int, choices=(4, 5, 6), help="số thành viên trong nhóm (4, 5 hoặc 6)")
+    nhom.add_argument("--nhom-73", action="store_true", help="chỉ rà tệp nội bộ của 3 thành viên nhóm 73")
     a = ap.parse_args()
-    fails, warns = kiem_tra(a.phase, a.so_nguoi)
+    if a.nhom_73:
+        print("[NỘI BỘ] Chỉ kiểm tra tệp của 3 thành viên. Đề quy định nhóm 4–6 người.")
+        fails, warns = _kiem_tra_tep(a.phase, 3)
+    else:
+        fails, warns = kiem_tra(a.phase, a.so_nguoi)
     for w in warns:
         print(f"[WARN] {w}")
     for f in fails:
         print(f"[FAIL] {f}")
+    if a.nhom_73:
+        print(f"[NỘI BỘ] Phase {a.phase}: {len(fails)} lỗi tệp, {len(warns)} cảnh báo.")
+        sys.exit(1 if fails else 0)
     if fails:
         print(f"CHƯA ĐẠT Phase {a.phase}: {len(fails)} lỗi, {len(warns)} cảnh báo.")
         sys.exit(1)

@@ -1,26 +1,26 @@
 ﻿gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
-1,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,14,1
-2,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,14,1
-3,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,14,1
-4,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,14,1
-5,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,9,1
-6,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,0,1
-7,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",0,14,1
-8,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",1,14,1
-9,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",1,1,1
-10,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",8,8,2
-11,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",10,11,2
-12,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",10,10,2
-13,Cyclist,"OpenPCDet SECOND 3D prelabel, checked on CVAT",11,14,2
-14,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",12,16,2
-15,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",13,14,3
-16,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",15,16,3
-17,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",15,15,3
-18,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",15,15,3
-19,Pedestrian,"OpenPCDet SECOND 3D prelabel, checked on CVAT",16,17,3
-20,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",16,16,3
-21,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",18,19,3
-22,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",18,18,3
-23,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",18,18,3
-24,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",19,19,3
-25,Car,"OpenPCDet SECOND 3D prelabel, checked on CVAT",22,24,3
+1,Pedestrian,"Người đi bộ ở frame 0, tâm khối (x = 11.26 m, y = -8.22 m)",0,14,1
+2,Pedestrian,"Người đi bộ ở frame 0, tâm khối (x = 11.81 m, y = -5.02 m)",0,14,1
+3,Pedestrian,"Người đi bộ ở frame 0, tâm khối (x = 11.65 m, y = -5.95 m)",0,14,1
+4,Pedestrian,"Người đi bộ ở frame 0, tâm khối (x = 11.91 m, y = -7.53 m)",0,14,1
+5,Car,"Ô tô ở frame 0, tâm khối (x = 31.69 m, y = 6.29 m)",0,9,1
+6,Car,"Ô tô ở frame 0, tâm khối (x = 15.60 m, y = 6.07 m)",0,0,1
+7,Pedestrian,"Người đi bộ ở frame 0, tâm khối (x = 6.49 m, y = -1.82 m)",0,14,1
+8,Pedestrian,"Người đi bộ ở frame 1, tâm khối (x = 12.17 m, y = -7.49 m)",1,14,1
+9,Pedestrian,"Người đi bộ ở frame 1, tâm khối (x = 21.68 m, y = 13.59 m)",1,1,1
+10,Pedestrian,"Người đi bộ ở frame 8, tâm khối (x = 21.42 m, y = 4.12 m)",8,8,2
+11,Pedestrian,"Người đi bộ ở frame 10, tâm khối (x = 22.09 m, y = -9.08 m)",10,11,2
+12,Car,"Ô tô ở frame 10, tâm khối (x = 25.23 m, y = 10.18 m)",10,10,2
+13,Cyclist,"Người đi xe đạp ở frame 11, tâm khối (x = 18.39 m, y = 3.96 m)",11,14,2
+14,Pedestrian,"Người đi bộ ở frame 12, tâm khối (x = 8.86 m, y = -1.17 m)",12,16,2
+15,Pedestrian,"Người đi bộ ở frame 13, tâm khối (x = 9.56 m, y = 1.35 m)",13,14,3
+16,Pedestrian,"Người đi bộ ở frame 15, tâm khối (x = 14.51 m, y = 4.15 m)",15,16,3
+17,Car,"Ô tô ở frame 15, tâm khối (x = 21.57 m, y = -18.28 m)",15,15,3
+18,Pedestrian,"Người đi bộ ở frame 15, tâm khối (x = 11.75 m, y = 5.97 m)",15,15,3
+19,Pedestrian,"Người đi bộ ở frame 16, tâm khối (x = 15.95 m, y = -1.37 m)",16,17,3
+20,Car,"Ô tô ở frame 16, tâm khối (x = 21.62 m, y = 17.57 m)",16,16,3
+21,Car,"Ô tô ở frame 18, tâm khối (x = 34.66 m, y = -19.53 m)",18,19,3
+22,Car,"Ô tô ở frame 18, tâm khối (x = 28.74 m, y = -10.22 m)",18,18,3
+23,Car,"Ô tô ở frame 18, tâm khối (x = 32.30 m, y = -3.47 m)",18,18,3
+24,Car,"Ô tô ở frame 19, tâm khối (x = 35.06 m, y = -16.71 m)",19,19,3
+25,Car,"Ô tô ở frame 22, tâm khối (x = 37.99 m, y = -7.84 m)",22,24,3
