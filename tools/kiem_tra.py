@@ -31,20 +31,29 @@ def doc_ann(path: Path):
     return doc
 
 
-def dem_dong_bang(path: Path) -> int:
+def dem_dong_bang(path: Path, *, cot_dau: str = "") -> int:
+    """Chỉ đếm các dòng dữ liệu của một bảng, bỏ qua các bảng khác trong tệp."""
     count = 0
+    trong_bang = False
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         s = line.strip()
         if not s.startswith("|"):
+            if trong_bang:
+                break
             continue
         cells = [c.strip() for c in s.strip("|").split("|")]
+        if not trong_bang:
+            # TEAM.md có thêm bảng lịch sử. Chọn bảng thành viên theo tiêu đề STT.
+            if not cot_dau or cells[0].strip("*`").casefold() == cot_dau.casefold():
+                trong_bang = True
+            continue
         if all(re.fullmatch(r":?-+:?", c or "-") for c in cells):
             continue
         if any(c == "..." for c in cells):
             continue
         if any(c for c in cells):
             count += 1
-    return max(0, count - 1)
+    return count
 
 
 def con_placeholder_md(txt: str) -> bool:
@@ -88,7 +97,7 @@ def _kiem_tra_tep(phase: int, so_nguoi: int):
         txt = team_md.read_text(encoding="utf-8-sig")
         if any(tok in txt for tok in ("<TenNhom>", "<HoVaTen>", "<Level>", "<MSSV>", "<số>", "Kn-L")):
             fail("TEAM.md vẫn còn placeholder mẫu (<Level>, <TenNhom>, <HoVaTen>...); hãy điền đủ thông tin nhóm và thành viên")
-        rows = dem_dong_bang(team_md)
+        rows = dem_dong_bang(team_md, cot_dau="STT")
         if rows < so_nguoi:
             fail(f"TEAM.md mới có {rows} dòng thành viên đã điền đủ, cần đủ {so_nguoi} người")
 
@@ -221,6 +230,12 @@ def _kiem_tra_tep(phase: int, so_nguoi: int):
 
 
 def main():
+    # Khi đầu ra được chuyển qua pipe trên Windows, cp1252 không in đủ tiếng Việt.
+    if sys.platform == "win32":
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phase", type=int, choices=(1, 2), required=True, help="1: trước push Phase 1; 2: trước nộp cuối")
     nhom = ap.add_mutually_exclusive_group(required=True)
