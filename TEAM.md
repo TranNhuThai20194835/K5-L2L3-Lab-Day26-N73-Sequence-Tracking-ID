@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: Nhóm 73
+- Lớp / Level: L23
+- Repo nhóm: https://github.com/TranNhuThai20194835 K5-L2L3-Lab-Day26-N73-Sequence-Tracking-ID.git
 
 ## Thành viên
 
@@ -12,12 +12,9 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
-
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+|   1 | Thái   | 2A202603184 | sonhuongthai@gmail.com | 0–6          | Trưởng nhóm (kiêm giữ sổ ID) |
+|   2 | Tùng   | 2A202603080  | nguyenquangtung753@gmail.com   | 6–12         | Giữ guideline |
+|   3 | Học    | 2A202603175  | ...   | 12–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước) |
 
 ## Cá nhân
 
@@ -29,8 +26,20 @@ report/team/<MSSV>_<HoTen>.md
 
 Ví dụ: `report/team/20241234_NguyenVanAn.md`.
 
-### <HoVaTen>-<MSSV>
+### Thái-2A202603184
 
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** 1 — frame 0–6
+- **Vai trò & phần việc cụ thể:** Trưởng nhóm, quản lý repo và ghép tệp; kiêm giữ `SO_ID.csv`.
+- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`, các dòng đã ghi trong `SO_ID.csv`.
+
+### Tùng-2A202603080
+
+- **STT & khúc phụ trách:** 2 — frame 6–12
+- **Vai trò & phần việc cụ thể:** Giữ `QUYET_DINH.md`; chốt các ca khó và quy ước nhóm.
+- **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`, các dòng đã ghi trong `QUYET_DINH.md`.
+
+### Học-2A202603175
+
+- **STT & khúc phụ trách:** 3 — frame 12–24
+- **Vai trò & phần việc cụ thể:** QC, giữ `KIEM_CHEO.md`; viết báo cáo nhóm và kiểm hướng/kích thước.
+- **Bằng chứng:** `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`, các dòng đã ghi trong `KIEM_CHEO.md` / `report/team/group_report.md`.
